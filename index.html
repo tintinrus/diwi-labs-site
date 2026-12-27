@@ -6,17 +6,37 @@
 <title>diwilabs</title>
 <style>
 html, body { height: 100%; margin: 0; }
+:root { --diwi-font: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive; }
 body {
   background: #000;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
+  font-family: var(--diwi-font);
   font-size: clamp(2.5rem, 12vw, 6rem);
   text-align: center;
 }
 </style>
+<script>
+(async function () {
+  try {
+    var url = new URL('gc/assets/fonts/comic-sans-ms-regular.ttf', document.baseURI).href;
+    var src;
+    try {
+      var res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      src = await res.arrayBuffer();
+    } catch (e) {
+      src = 'url("' + url + '")';
+    }
+    var face = new FontFace('Diwi Comic Sans', src, { style: 'normal', weight: '400', display: 'block' });
+    await face.load();
+    document.fonts.add(face);
+    document.documentElement.style.setProperty('--diwi-font', '"Diwi Comic Sans", "Comic Sans MS", "Comic Sans", "Comic Neue", cursive');
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>diwilabs</body>
 </html>
